@@ -1,0 +1,28 @@
+node_modules/
+.next/
+out/
+build/
+coverage/
+package-lock.json
+next-env.d.ts
+
+
+# Dependências
+node_modules/
+
+# Arquivos gerados pelo Next.js
+.next/
+out/
+
+# Compilação e distribuição
+build/
+dist/
+coverage/
+
+# Controle de versão
+.git/
+
+# Arquivos temporários
+*.log
+.DS_Store
+Thumbs.db

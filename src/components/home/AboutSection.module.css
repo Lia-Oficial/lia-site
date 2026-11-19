@@ -1,0 +1,144 @@
+/* O anel decorativo vaza pela borda da tela; o clip impede a rolagem horizontal. */
+.section {
+  position: relative;
+  isolation: isolate;
+  overflow-x: clip;
+}
+
+/* Centro do anel na borda direita: só a metade de dentro aparece, ao lado dos pilares. */
+.orbit {
+  --size: clamp(380px, 40vw, 580px);
+  --fade: 90deg;
+
+  top: 50%;
+  right: 0;
+  translate: 50% -50%;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: clamp(40px, 7vw, 96px);
+  align-items: center;
+}
+
+.intro {
+  display: grid;
+  justify-items: start;
+  gap: 18px;
+}
+
+.title {
+  font-size: clamp(2rem, 4.2vw, 3.25rem);
+}
+
+.title em {
+  display: block;
+  font-style: normal;
+  color: var(--accent-display);
+}
+
+.description {
+  max-width: 540px;
+  color: var(--text-soft);
+  font-size: 1.0625rem;
+}
+
+.numbers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px clamp(28px, 4vw, 56px);
+  margin: 12px 0 0;
+}
+
+.numbers div {
+  display: flex;
+  flex-direction: column-reverse;
+}
+
+.numbers dd {
+  margin: 0;
+  font-family: var(--font-display), sans-serif;
+  font-size: clamp(2.25rem, 4vw, 3rem);
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.numbers dt {
+  color: var(--text-soft);
+  font-size: 0.875rem;
+}
+
+/* Mesmas etiquetas da página de cada projeto. */
+.areas {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 10px;
+  margin-top: 14px;
+}
+
+/* O espaço entre linhas fica na própria etiqueta: assim a quebra abaixo não soma um vão a mais. */
+.areas li:not(.areasBreak) {
+  margin-bottom: 10px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--purple-soft);
+  color: var(--purple-strong);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+/* Quebra de linha a cada três etiquetas. */
+.areas .areasBreak {
+  flex-basis: 100%;
+  height: 0;
+}
+
+/* As três primeiras etiquetas precisam de um pouco mais que a coluna: avançam sobre o vão
+   entre as colunas, que nunca é menor que 40px. */
+@media (min-width: 861px) {
+  .areas {
+    width: calc(100% + 40px);
+  }
+}
+
+.pillars {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pillar {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 20px;
+  padding-block: 26px;
+  border-top: 1px solid var(--line);
+}
+
+.pillar:last-child {
+  border-bottom: 1px solid var(--line);
+}
+
+.index {
+  padding-top: 3px;
+  color: var(--purple);
+  font-family: var(--font-display), sans-serif;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.pillar h3 {
+  margin-bottom: 6px;
+  font-size: 1.25rem;
+}
+
+.pillar p {
+  color: var(--text-soft);
+}
+
+@media (max-width: 860px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}

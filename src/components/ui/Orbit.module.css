@@ -1,0 +1,72 @@
+/*
+ * O anel fica com metade para fora da tela e se apaga na direção do conteúdo.
+ * --fade: 90deg quando o anel está na borda direita, 270deg na esquerda.
+ */
+.orbit {
+  position: absolute;
+  z-index: -1;
+  width: var(--size, 520px);
+  aspect-ratio: 1;
+  mask-image: linear-gradient(var(--fade, 90deg), transparent 8%, #000 46%);
+  pointer-events: none;
+}
+
+.outer,
+.inner {
+  position: absolute;
+  border-radius: 50%;
+}
+
+.outer {
+  inset: 0;
+  border: 1px solid var(--orbit-line);
+}
+
+.inner {
+  inset: 21%;
+  border: 1px dashed var(--orbit-line-soft);
+}
+
+/* O ponto fica no topo do anel; é o anel que gira. */
+.node {
+  position: absolute;
+  top: -4px;
+  left: calc(50% - 4px);
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--purple);
+  box-shadow: 0 0 12px 2px var(--purple-glow);
+}
+
+.nodeBlue {
+  top: -3px;
+  left: calc(50% - 3px);
+  width: 5px;
+  height: 5px;
+  background: var(--accent-display);
+  box-shadow: 0 0 10px 1px var(--accent-soft);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .outer {
+    animation: spin 90s linear infinite;
+  }
+
+  .inner {
+    animation: spin 60s linear infinite reverse;
+  }
+}
+
+/* No celular não há margem livre: o anel passaria por trás do texto. */
+@media (max-width: 760px) {
+  .orbit {
+    display: none;
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(1turn);
+  }
+}
