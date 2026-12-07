@@ -32,15 +32,16 @@
 :root,
 [data-theme='light'] {
   color-scheme: light;
-  /* Branco suavizado: o branco puro cansa a vista em áreas grandes. */
-  --bg: #f0f2f5;
-  --surface: #f9fafb;
+  /* Branco suavizado: o branco puro cansa a vista em áreas grandes. Fundo e cards num cinza-azulado
+     claro, com os textos acima de 4.5:1. */
+  --bg: #e9ecf1;
+  --surface: #f4f6f8;
   --surface-muted: #eceff2;
   --band: rgba(14, 27, 43, 0.028);
   --bg-dot: rgba(14, 27, 43, 0.24);
   --bg-glow-blue: rgba(26, 115, 233, 0.13);
   --bg-glow-purple: rgba(123, 44, 255, 0.11);
-  --projects-bg: #eef0f5;
+  --projects-bg: #e7eaf1;
   --projects-glow-purple: rgba(123, 44, 255, 0.13);
   --projects-glow-blue: rgba(26, 115, 233, 0.17);
   /* Anéis decorativos do fundo. */
@@ -50,6 +51,9 @@
   --text-soft: #52606f;
   --text-disabled: #8593a1;
   --line: rgba(14, 27, 43, 0.1);
+  /* Cards sobre o fundo claro: borda mais marcada e uma sombra curta, para não sumirem. */
+  --card-border: rgba(14, 27, 43, 0.24);
+  --card-shadow: 0 1px 3px rgba(14, 27, 43, 0.08), 0 12px 28px -18px rgba(14, 27, 43, 0.45);
   /* Títulos grandes usam o azul oficial; texto pequeno, um tom levemente mais escuro para leitura. */
   --accent-display: var(--blue);
   --accent: #1460cc;
@@ -59,6 +63,8 @@
   --purple-strong: var(--purple-deep);
   --purple-soft: rgba(123, 44, 255, 0.1);
   --purple-glow: rgba(123, 44, 255, 0.24);
+  /* Feriados no calendário: um laranja queimado, distante do roxo dos encontros (5.5:1). */
+  --holiday: #b3400c;
   /* Painéis em destaque (hero, projetos, rodapé): um cinza-lavanda da mesma família do roxo da
      marca. Escuro o bastante para o quadro continuar visível em telas de contraste alto, onde um
      tom muito próximo do fundo some. Textos e roxo dentro dele foram ajustados para manter 4.5:1. */
@@ -72,7 +78,7 @@
   --panel-purple: var(--purple-deep);
   --panel-stroke: rgba(104, 28, 227, 0.2);
   --panel-glow-opacity: 0.2;
-  --glass-bg: rgba(255, 255, 255, 0.62);
+  --glass-bg: rgba(255, 255, 255, 0.38);
   --glass-border: rgba(14, 27, 43, 0.08);
   --glass-shadow: 0 24px 48px -30px rgba(14, 27, 43, 0.35);
   --frame-shadow: 0 30px 60px -30px rgba(14, 27, 43, 0.45), 0 0 70px -24px rgba(123, 44, 255, 0.35);
@@ -80,7 +86,7 @@
   /* No claro, só um lilás leve: o azul deixava o fundo com aspecto manchado. */
   --corner-glow-core: rgba(123, 44, 255, 0.09);
   --corner-glow-edge: rgba(123, 44, 255, 0.04);
-  --nav-glass: rgba(249, 250, 251, 0.92);
+  --nav-glass: rgba(244, 246, 248, 0.92);
   --shadow-lift: 0 18px 40px -18px rgba(14, 27, 43, 0.28);
   --shadow-nav: 0 10px 30px -18px rgba(14, 27, 43, 0.35);
   --shadow-chip: 0 4px 12px -4px rgba(14, 27, 43, 0.25);
@@ -113,6 +119,9 @@
   --purple-strong: #c78bff;
   --purple-soft: rgba(168, 114, 255, 0.16);
   --purple-glow: rgba(168, 114, 255, 0.3);
+  --card-border: var(--line);
+  --card-shadow: none;
+  --holiday: #fb9466;
   --panel: #15263a;
   --panel-border: rgba(230, 234, 237, 0.08);
   --panel-shadow: none;
@@ -314,6 +323,7 @@ button {
   padding: 0 22px;
   border: 1px solid transparent;
   border-radius: 999px;
+  background: transparent;
   font-size: 0.9375rem;
   font-weight: 600;
   white-space: nowrap;
@@ -344,6 +354,62 @@ button {
 .btn-primary:hover {
   background: var(--purple-deep);
   box-shadow: 0 10px 30px -8px rgba(123, 44, 255, 0.85);
+}
+
+/* Botões de "ver mais" com seta: brilho moderado e a seta sai pela direita e volta pela esquerda. */
+.btn-arrow:hover {
+  box-shadow: 0 8px 22px -8px rgba(123, 44, 255, 0.75);
+}
+
+.btn-arrow:hover svg {
+  transform: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .btn-arrow:hover svg {
+    animation: arrow-loop 0.55s var(--ease);
+  }
+}
+
+@keyframes arrow-loop {
+  45% {
+    opacity: 0;
+    translate: 10px 0;
+  }
+
+  55% {
+    opacity: 0;
+    translate: -10px 0;
+  }
+}
+
+/* Entrada das páginas internas (projetos e equipe): os blocos sobem em sequência, como na página
+   inicial, em vez de a página trocar de uma vez. :nth-child(n) vence o .reveal do cabeçalho, que já
+   está na tela. Começa em 0.01 pelo mesmo motivo do hero (o Chrome ignora opacidade 0 no LCP). */
+@media (prefers-reduced-motion: no-preference) {
+  .page-enter > :nth-child(n) {
+    animation: page-rise 0.8s var(--ease) both;
+  }
+
+  .page-enter > :nth-child(2) {
+    animation-delay: 0.12s;
+  }
+
+  .page-enter > :nth-child(n + 3) {
+    animation-delay: 0.22s;
+  }
+}
+
+@keyframes page-rise {
+  from {
+    opacity: 0.01;
+    transform: translateY(18px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }
 
 .btn-ghost {

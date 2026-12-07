@@ -75,17 +75,17 @@ export const projects: Project[] = [
     teamComplete: true,
   },
   {
-    // Nome provisório: o título final do projeto ainda vai ser definido pela equipe.
-    slug: 'opera-de-duendes',
-    title: 'Natal: Ópera de Duendes',
-    question: 'Como a visão computacional entra no Natal?',
-    description: ['Projeto de Natal da liga que usa visão computacional na Ópera de Duendes.'],
-    areas: ['Visão computacional'],
-    image: '/images/projects/Natal.webp',
-    imageAlt:
-      'Ilustração de um gorro de duende dentro de uma moldura de foco, com pontos de rastreamento',
+    slug: 'apadrinhamento-solidario',
+    title: 'Apadrinhamento Solidário',
+    question: 'Como a IA pode aproximar padrinhos de quem precisa?',
+    description: [
+      'Sistema inteligente de recomendação que ajuda a encontrar o padrinho certo para cada pessoa que precisa de apoio.',
+    ],
+    areas: ['Aprendizado de máquina'],
+    image: '/images/projects/Apadrinhamento.webp',
+    imageAlt: 'Ilustração de um coração ligado a várias pessoas, com uma das ligações em destaque',
     gallery: [],
-    memberIds: ['guelherme', 'gabriel', 'antonio', 'rudson', 'vinicius', 'paulo-roberto'],
+    memberIds: ['anderson', 'icaro', 'paulo', 'vinicius'],
     teamComplete: true,
   },
 ];

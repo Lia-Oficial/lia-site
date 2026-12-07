@@ -1,7 +1,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 
-import ExpandableCard from '@/components/ui/ExpandableCard';
+import ExpandableCard, { SocialLinks } from '@/components/ui/ExpandableCard';
 import type { Member } from '@/data/members';
 import { getMemberProjects } from '@/data/projects';
 import { asset } from '@/lib/asset';
@@ -44,14 +44,20 @@ export default function MemberCard({ member, compact = false, showProjects }: Me
   }
 
   return (
-    <ExpandableCard social={member} className={styles.card}>
+    <ExpandableCard className={styles.card}>
       <div className={styles.body}>
         <div className={styles.portrait}>
           <Portrait member={member} sizes="(max-width: 600px) 72vw, 300px" />
         </div>
 
-        <h3 className={styles.name}>{member.name}</h3>
-        <p className={styles.role}>{member.role ?? fallbackRole}</p>
+        {/* Instagram e LinkedIn são informação principal: ficam à vista, ao lado do nome. */}
+        <div className={styles.identity}>
+          <div className={styles.identityText}>
+            <h3 className={styles.name}>{member.name}</h3>
+            <p className={styles.role}>{member.role ?? fallbackRole}</p>
+          </div>
+          <SocialLinks social={member} inline />
+        </div>
 
         {memberProjects.length > 0 && (
           <ul className={styles.projects}>

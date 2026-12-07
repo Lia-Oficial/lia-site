@@ -1,3 +1,12 @@
+/* Luz roxa no canto, como a do rodapé, só que mais fraca. */
+.card {
+  --card-glow: radial-gradient(
+    circle 360px at calc(100% + 60px) -60px,
+    color-mix(in srgb, var(--purple-brand) 16%, transparent),
+    transparent 70%
+  );
+}
+
 .layout {
   display: grid;
   grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
@@ -65,8 +74,14 @@
 .team {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(176px, 1fr));
-  gap: 10px;
+  gap: 12px;
   width: 100%;
+}
+
+.card:hover .team,
+.card:focus-within .team {
+  --compact-inset: -2px;
+  --compact-border: var(--purple-glow);
 }
 
 .pending {
@@ -82,29 +97,14 @@
   text-align: center;
 }
 
+/* Fica acima do link do título (que cobre o card) para reagir só ao próprio cursor. */
 .more {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
+  position: relative;
+  z-index: 1;
+  min-height: 42px;
   margin-top: 8px;
-  color: var(--accent);
-  font-size: 0.9375rem;
-  font-weight: 600;
-  transition: color 0.25s ease;
-}
-
-.card:hover .more {
-  color: var(--purple);
-}
-
-.more svg {
-  width: 16px;
-  height: 16px;
-  transition: transform 0.3s var(--ease);
-}
-
-.card:hover .more svg {
-  transform: translateX(4px);
+  padding-inline: 20px;
+  font-size: 0.875rem;
 }
 
 /* Com os links sempre visíveis, os cards pequenos precisam de mais largura. */

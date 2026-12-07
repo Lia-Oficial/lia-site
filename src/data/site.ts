@@ -10,7 +10,7 @@ export const site = {
   emailHref: 'https://mail.google.com/mail/?view=cm&fs=1&to=lia.tech.oficial@gmail.com',
   instagram: 'https://www.instagram.com/lia.ceuma/',
   instagramHandle: '@lia.ceuma',
-  linkedin: 'https://www.linkedin.com/in/lia-inteligencia-artificial-25a581450/',
+  linkedin: 'https://www.linkedin.com/company/liaceuma/',
   linkedinName: 'LIA - Inteligência Artificial',
   // Instituições ligadas à trajetória da liga (não são apresentadas como parceiras).
   institutions: [

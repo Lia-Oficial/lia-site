@@ -10,7 +10,8 @@ type SectionHeaderProps = {
   titleId: string;
   description?: string;
   as?: 'h1' | 'h2';
-  action?: { label: string; href: string };
+  // Com `href` vira link; com `popoverTarget` abre uma janela do site (ex.: o calendário).
+  action?: { label: string; href: string } | { label: string; popoverTarget: string };
 };
 
 export default function SectionHeader({
@@ -31,11 +32,22 @@ export default function SectionHeader({
         {description && <p className={styles.description}>{description}</p>}
       </div>
 
-      {action && (
+      {action && 'href' in action && (
         <Link href={action.href} className={`btn btn-ghost ${styles.action}`}>
           {action.label}
           <ArrowIcon />
         </Link>
+      )}
+
+      {action && 'popoverTarget' in action && (
+        <button
+          type="button"
+          className={`btn btn-ghost ${styles.action}`}
+          popoverTarget={action.popoverTarget}
+        >
+          {action.label}
+          <ArrowIcon />
+        </button>
       )}
     </header>
   );

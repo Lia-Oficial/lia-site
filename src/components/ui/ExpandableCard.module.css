@@ -14,9 +14,11 @@
   position: absolute;
   inset: 0;
   z-index: -1;
-  border: 1px solid var(--line);
+  border: 1px solid var(--card-border);
   border-radius: var(--radius-md);
-  background: var(--surface);
+  /* --card-glow: camada opcional de brilho que cada card pode definir. */
+  background: var(--card-glow, none), var(--surface);
+  box-shadow: var(--card-shadow);
   transition:
     inset 0.35s var(--ease),
     box-shadow 0.35s var(--ease),
@@ -64,6 +66,23 @@
   }
 }
 
+/* Versão fixa, dentro do card: sem animação de entrada, sempre à vista. */
+.socialInline {
+  display: flex;
+  flex-shrink: 0;
+  gap: 6px;
+}
+
+.socialInline .link {
+  width: 34px;
+  height: 34px;
+  box-shadow: none;
+}
+
+.socialInline a.link {
+  color: var(--purple-strong);
+}
+
 .link {
   display: grid;
   place-items: center;
@@ -107,13 +126,20 @@ a.link:hover {
   height: 28px;
 }
 
+/* Os cards pequenos não herdam o brilho do card em que estão. */
+.compact {
+  --card-glow: none;
+}
+
 .compact > .surface {
+  inset: var(--compact-inset, 0);
+  border-color: var(--compact-border, var(--card-border));
   border-radius: var(--radius-sm);
 }
 
 .compact:hover > .surface,
 .compact:focus-within > .surface {
-  inset: -6px;
+  inset: -4px;
 }
 
 @media (hover: none) {

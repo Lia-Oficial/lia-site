@@ -1,4 +1,5 @@
 import AboutSection from '@/components/home/AboutSection';
+import ActivitySection from '@/components/home/ActivitySection';
 import Hero from '@/components/home/Hero';
 import ProjectShowcase from '@/components/home/ProjectShowcase';
 import Orbit from '@/components/ui/Orbit';
@@ -12,6 +13,7 @@ export default function Home() {
     <>
       <Hero />
       <AboutSection />
+      <ActivitySection />
 
       <section
         id="projetos"

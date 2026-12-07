@@ -7,6 +7,7 @@ import { useEffect, useState } from 'react';
 import { CloseIcon, MenuIcon } from '@/components/ui/Icons';
 import LiaLogo from '@/components/ui/LiaLogo';
 
+import CalendarMenu from './CalendarMenu';
 import ContactMenu from './ContactMenu';
 import styles from './Navbar.module.css';
 import ThemeToggle from './ThemeToggle';
@@ -52,6 +53,11 @@ export default function Navbar() {
       <div className={`${styles.bar} ${scrolled || menuOpen ? styles.barScrolled : ''}`}>
         <Link href="/" className={styles.logo} onClick={closeMenu}>
           <LiaLogo />
+          {/* O nome por extenso já está no rótulo acessível do logo. */}
+          <span className={styles.brandName} aria-hidden="true">
+            <span>Liga Acadêmica</span>
+            <span>de Inteligência Artificial</span>
+          </span>
         </Link>
 
         <nav
@@ -82,6 +88,7 @@ export default function Navbar() {
         </nav>
 
         <div className={styles.actions}>
+          <CalendarMenu />
           <ThemeToggle />
 
           <button

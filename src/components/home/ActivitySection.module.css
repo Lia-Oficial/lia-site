@@ -1,0 +1,92 @@
+/* Continuação do "Sobre": metade do respiro no topo, para as duas não ficarem distantes. */
+.section {
+  position: relative;
+  isolation: isolate;
+  overflow-x: clip;
+  padding-top: calc(var(--section-space) / 2);
+}
+
+/* Luz roxa na lateral esquerda, como a da seção de projetos. Sobe um pouco para cobrir também a
+   passagem vinda do "Sobre", que não tinha nenhum efeito desse lado. */
+.glow {
+  position: absolute;
+  top: -35%;
+  left: 0;
+  z-index: -1;
+  width: min(48%, 640px);
+  height: 120%;
+  background: radial-gradient(ellipse 70% 50% at 0% 50%, var(--projects-glow-purple), transparent);
+  pointer-events: none;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(20px, 3vw, 32px);
+}
+
+/* flow-root: a margem de cima da imagem fica dentro do card, sem encostar na borda. */
+.card {
+  display: flow-root;
+}
+
+.media {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 550 / 282;
+  margin: 12px 12px 0;
+  border-radius: var(--radius-sm);
+  background: var(--ink);
+}
+
+.media img {
+  object-fit: cover;
+  transition: transform 0.8s var(--ease);
+}
+
+.card:hover .media img {
+  transform: scale(1.04);
+}
+
+.body {
+  display: grid;
+  justify-items: start;
+  gap: 8px;
+  padding: 20px clamp(18px, 2.4vw, 28px) 24px;
+}
+
+.kind {
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--purple-soft);
+  color: var(--purple-strong);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.title {
+  margin-top: 4px;
+  font-size: clamp(1.25rem, 2vw, 1.5rem);
+  transition: color 0.25s ease;
+}
+
+.card:hover .title {
+  color: var(--purple);
+}
+
+.description {
+  color: var(--text-soft);
+}
+
+.meta {
+  margin-top: 4px;
+  color: var(--text);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+@media (max-width: 760px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}

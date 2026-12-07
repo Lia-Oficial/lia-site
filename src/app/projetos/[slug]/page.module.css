@@ -93,13 +93,6 @@
   gap: 24px;
 }
 
-/* Equipe de seis: duas linhas de três, em vez de cinco e um card sobrando. */
-@media (min-width: 900px) {
-  .team:has(> li:nth-child(6):last-child) {
-    grid-template-columns: repeat(3, 1fr);
-  }
-}
-
 .pending {
   display: grid;
   place-items: center;

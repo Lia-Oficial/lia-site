@@ -52,10 +52,17 @@ export default function ProjectCard({ project, eagerImage = false }: ProjectCard
             {!project.teamComplete && <li className={styles.pending}>Mais integrantes em breve</li>}
           </ul>
 
-          <span className={styles.more}>
+          {/* Repete o link do título para ter hover próprio; fora da ordem do teclado e dos leitores
+              de tela, que já chegam ao projeto pelo título. */}
+          <Link
+            href={href}
+            className={`btn btn-primary btn-arrow ${styles.more}`}
+            tabIndex={-1}
+            aria-hidden="true"
+          >
             Ver projeto
             <ArrowIcon />
-          </span>
+          </Link>
         </div>
       </div>
     </ExpandableCard>

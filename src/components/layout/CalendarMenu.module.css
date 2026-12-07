@@ -1,0 +1,287 @@
+/* Mesma janela do "Fale conosco": acompanha o tema da página, com a borda e o brilho roxos. */
+.panel {
+  --purple: var(--purple-strong);
+
+  margin: 0;
+  inset: auto;
+  max-height: calc(100dvh - 96px);
+  padding: 18px 16px 14px;
+  overflow-y: auto;
+  border: 1px solid var(--purple-glow);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  color: var(--text);
+  box-shadow:
+    var(--shadow-lift),
+    0 0 36px -14px var(--purple-glow);
+  transition:
+    opacity 0.2s ease,
+    transform 0.3s var(--ease);
+}
+
+.panel:popover-open {
+  display: grid;
+  gap: 14px;
+}
+
+@starting-style {
+  .panel:popover-open {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+
+.header {
+  display: grid;
+  gap: 2px;
+  padding-inline: 2px;
+}
+
+.title {
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.subtitle {
+  color: var(--text-soft);
+  font-size: 0.8125rem;
+  line-height: 1.4;
+}
+
+.monthBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.month {
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+.navButton {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--text);
+  cursor: pointer;
+  transition:
+    border-color 0.2s ease,
+    color 0.2s ease,
+    opacity 0.2s ease;
+}
+
+.navButton:hover:not(:disabled) {
+  border-color: var(--purple);
+  color: var(--purple);
+}
+
+.navButton:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.navButton svg {
+  width: 15px;
+  height: 15px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 2px;
+}
+
+.weekday {
+  padding-bottom: 4px;
+  color: var(--text-soft);
+  font-family: var(--font-display), sans-serif;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  text-align: center;
+}
+
+/* Dia sem nada marcado: discreto, para os dias destacados saltarem aos olhos. */
+.day {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 38px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--text-soft);
+  font: inherit;
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
+}
+
+button.day {
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+
+button.day:hover {
+  background: var(--purple-soft);
+}
+
+/* Ponto embaixo do número: roxo nos encontros, laranja nos feriados. */
+.meeting::after,
+.holiday::after {
+  content: '';
+  position: absolute;
+  bottom: 5px;
+  left: 50%;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  translate: -50% 0;
+}
+
+.meeting {
+  color: var(--text);
+  font-weight: 700;
+}
+
+.meeting::after {
+  background: var(--purple);
+  box-shadow: 0 0 6px var(--purple);
+}
+
+.holiday {
+  color: var(--holiday);
+  font-weight: 700;
+}
+
+.holiday::after {
+  background: var(--holiday);
+}
+
+.event {
+  background: var(--purple-soft);
+  color: var(--purple-strong);
+  font-weight: 700;
+}
+
+/* O que já passou continua no calendário, só mais apagado. */
+.past {
+  opacity: 0.55;
+}
+
+.past.meeting::after {
+  box-shadow: none;
+}
+
+.today {
+  box-shadow: inset 0 0 0 1.5px var(--accent);
+  opacity: 1;
+}
+
+.selected,
+button.selected:hover {
+  background: var(--purple-brand);
+  color: var(--white);
+  opacity: 1;
+}
+
+.selected::after {
+  background: var(--white);
+  box-shadow: none;
+}
+
+.detail {
+  display: grid;
+  gap: 2px;
+  min-height: 92px;
+  padding: 12px 14px;
+  border-radius: var(--radius-sm);
+  background: var(--surface-muted);
+}
+
+.kicker {
+  color: var(--purple-strong);
+  font-family: var(--font-display), sans-serif;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.kickerHoliday {
+  color: var(--holiday);
+}
+
+.detailTitle {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.meta,
+.note {
+  color: var(--text-soft);
+  font-size: 0.8125rem;
+  line-height: 1.45;
+}
+
+.break {
+  padding-inline: 2px;
+  color: var(--text-soft);
+  font-size: 0.8125rem;
+  line-height: 1.45;
+}
+
+.break strong {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  padding: 10px 2px 0;
+  border-top: 1px solid var(--line);
+  color: var(--text-soft);
+  font-size: 0.75rem;
+}
+
+.legend li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.swatch {
+  display: block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.swatchMeeting {
+  background: var(--purple);
+}
+
+.swatchHoliday {
+  background: var(--holiday);
+}
+
+.swatchEvent {
+  border-radius: 3px;
+  background: var(--purple-strong);
+}
+
+.swatchToday {
+  width: 10px;
+  height: 10px;
+  box-shadow: inset 0 0 0 1.5px var(--accent);
+}

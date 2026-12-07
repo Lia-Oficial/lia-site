@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 
 export default function ProjectsPage() {
   return (
-    <div className={`container ${styles.page}`}>
+    <div className={`container page-enter ${styles.page}`}>
       <SectionHeader
         as="h1"
         eyebrow="Projetos"
