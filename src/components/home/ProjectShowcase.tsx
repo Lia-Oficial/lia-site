@@ -2,7 +2,7 @@
 
 import Image from 'next/image';
 import Link from 'next/link';
-import { useLayoutEffect, useRef, useState } from 'react';
+import { useState } from 'react';
 
 import { ArrowIcon } from '@/components/ui/Icons';
 import { projects } from '@/data/projects';
@@ -18,29 +18,6 @@ const BACKGROUND_LINES = 5;
 // Em telas menores a lista some e os projetos aparecem em sequência, cada um com imagem e texto.
 export default function ProjectShowcase() {
   const [active, setActive] = useState(0);
-  const listRef = useRef<HTMLDivElement>(null);
-  const indicatorRef = useRef<HTMLSpanElement>(null);
-
-  // Um único destaque desliza até o projeto escolhido, em vez de cada item acender sozinho.
-  useLayoutEffect(() => {
-    const list = listRef.current;
-    const indicator = indicatorRef.current;
-    if (!list || !indicator) return;
-
-    const place = () => {
-      const item = list.querySelectorAll<HTMLElement>('button')[active];
-      if (!item) return;
-      indicator.style.setProperty('--y', `${item.offsetTop}px`);
-      indicator.style.setProperty('--h', `${item.offsetHeight}px`);
-      indicator.dataset.ready = 'true';
-    };
-
-    place();
-    const observer = new ResizeObserver(place);
-    observer.observe(list);
-
-    return () => observer.disconnect();
-  }, [active]);
 
   return (
     <div className={`${styles.stage} reveal`}>
@@ -55,8 +32,7 @@ export default function ProjectShowcase() {
         ))}
       </div>
 
-      <div ref={listRef} className={styles.list}>
-        <span ref={indicatorRef} className={styles.indicator} aria-hidden="true" />
+      <div className={styles.list}>
         <ol className={styles.items} aria-label="Escolha um projeto">
           {projects.map((project, index) => (
             <li key={project.slug}>
