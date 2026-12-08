@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 import { ArrowIcon } from '@/components/ui/Icons';
 import { projects } from '@/data/projects';
@@ -13,10 +13,29 @@ import styles from './QuestionCard.module.css';
 // teclado sobre o cartão, preservando o tempo restante. A duração fica no CSS (.fill).
 export default function QuestionCard() {
   const [active, setActive] = useState(0);
+  const cardRef = useRef<HTMLElement>(null);
+
+  // Fora da tela, a barra (e com ela a troca de perguntas) pausa.
+  useEffect(() => {
+    const card = cardRef.current;
+    if (!card) return;
+
+    const observer = new IntersectionObserver(([entry]) => {
+      card.dataset.paused = String(!entry.isIntersecting);
+    });
+    observer.observe(card);
+
+    return () => observer.disconnect();
+  }, []);
   const project = projects[active];
 
   return (
-    <aside className={styles.card} aria-label="Perguntas que os projetos da liga exploram">
+    <aside
+      ref={cardRef}
+      className={styles.card}
+      aria-label="Perguntas que os projetos da liga exploram"
+      data-dots-hidden
+    >
       <p className={styles.label}>Perguntas que exploramos</p>
 
       <Link key={project.slug} href={`/projetos/${project.slug}`} className={styles.link}>

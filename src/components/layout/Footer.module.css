@@ -16,16 +16,20 @@
   color: var(--panel-text-soft);
 }
 
+/* Gradiente em vez de filter: blur(): mesmo efeito, bem mais leve de pintar. */
 .glow {
   position: absolute;
-  top: -120px;
-  right: -60px;
-  width: 280px;
-  height: 280px;
-  border-radius: 50%;
-  background: var(--purple-brand);
+  top: -300px;
+  right: -240px;
+  width: 640px;
+  height: 640px;
+  background: radial-gradient(
+    closest-side,
+    color-mix(in srgb, var(--purple-brand) 70%, transparent),
+    color-mix(in srgb, var(--purple-brand) 32%, transparent) 45%,
+    transparent
+  );
   opacity: var(--panel-glow-opacity);
-  filter: blur(90px);
   pointer-events: none;
 }
 

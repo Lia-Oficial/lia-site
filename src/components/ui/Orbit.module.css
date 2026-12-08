@@ -56,6 +56,10 @@
   .inner {
     animation: spin 60s linear infinite reverse;
   }
+
+  .orbit[data-paused='true'] > * {
+    animation-play-state: paused;
+  }
 }
 
 /* No celular não há margem livre: o anel passaria por trás do texto. */

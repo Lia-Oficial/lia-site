@@ -208,23 +208,22 @@ body {
     pointer-events: none;
   }
 
-  /* Brilho desfocado no canto superior esquerdo da página. Fica atrás do conteúdo, então o
-     quadro do hero (opaco) o cobre: ele aparece só no canto, fora do quadro. */
+  /* Brilho difuso no canto superior esquerdo da página. Fica atrás do conteúdo, então o
+     quadro do hero (opaco) o cobre: ele aparece só no canto, fora do quadro. A suavidade vem do
+     próprio gradiente, mais aberto, em vez de filter: blur(), que é caro de pintar. */
   .sunlight {
     position: absolute;
-    top: -220px;
-    left: -220px;
+    top: -280px;
+    left: -280px;
     z-index: -1;
-    width: 620px;
-    height: 620px;
-    border-radius: 50%;
+    width: 740px;
+    height: 740px;
     background: radial-gradient(
-      circle at 45% 45%,
+      circle at 46% 46%,
       var(--corner-glow-core),
-      var(--corner-glow-edge) 45%,
-      transparent 70%
+      var(--corner-glow-edge) 36%,
+      transparent 62%
     );
-    filter: blur(60px);
     pointer-events: none;
   }
 }

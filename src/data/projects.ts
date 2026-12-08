@@ -1,5 +1,5 @@
 // Projetos da liga. Cada item gera um card em /projetos e uma página em /projetos/[slug].
-//   question:     pergunta exibida no cartão do hero, que leva à página do projeto
+//   question:     pergunta exibida no cartão do hero e no painel de projetos da home
 //   description:  um item por parágrafo; hoje é um resumo simples, até chegarem os documentos das equipes
 //   gallery:      fotos extras do projeto; com 1 ou mais, a página exibe a galeria
 //   teamComplete: use false enquanto faltar confirmar integrantes

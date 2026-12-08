@@ -17,12 +17,12 @@ export const site = {
     {
       name: 'Universidade CEUMA',
       href: 'https://www.extranet.ceuma.br/hotsite/',
-      logo: { src: '/logos/ceuma-logo.png', width: 927, height: 200 },
+      logo: { src: '/logos/ceuma-logo.webp', width: 927, height: 200 },
     },
     {
       name: 'Oxygeni Hub',
       href: 'https://oxygeni.com.br/',
-      logo: { src: '/logos/oxygen-hub-logo.png', width: 663, height: 200 },
+      logo: { src: '/logos/oxygen-hub-logo.webp', width: 663, height: 200 },
     },
     { name: 'INCODE', href: 'https://incode-tech-school.com.br/' },
   ],

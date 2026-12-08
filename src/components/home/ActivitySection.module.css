@@ -25,9 +25,10 @@
   gap: clamp(20px, 3vw, 32px);
 }
 
-/* flow-root: a margem de cima da imagem fica dentro do card, sem encostar na borda. */
+/* Coluna flex: a margem de cima da imagem fica dentro do card, e o texto ocupa o resto da altura. */
 .card {
-  display: flow-root;
+  display: flex;
+  flex-direction: column;
 }
 
 .media {
@@ -49,8 +50,10 @@
 }
 
 .body {
-  display: grid;
-  justify-items: start;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
   gap: 8px;
   padding: 20px clamp(18px, 2.4vw, 28px) 24px;
 }
@@ -78,8 +81,10 @@
   color: var(--text-soft);
 }
 
+/* Vai para o pé do card: a linha de baixo fica na mesma altura nos dois. */
 .meta {
-  margin-top: 4px;
+  margin-top: auto;
+  padding-top: 4px;
   color: var(--text);
   font-size: 0.875rem;
   font-weight: 600;

@@ -20,17 +20,21 @@
   box-shadow: var(--panel-shadow);
 }
 
-/* Um único ponto de luz roxa, afastado do texto. */
+/* Um único ponto de luz roxa, afastado do texto. Gradiente em vez de filter: blur(), que é caro
+   de pintar em áreas grandes; o centro e a suavidade são os mesmos. */
 .glow {
   position: absolute;
-  right: -80px;
-  bottom: -120px;
-  width: 340px;
-  height: 340px;
-  border-radius: 50%;
-  background: var(--purple-brand);
+  right: -280px;
+  bottom: -320px;
+  width: 740px;
+  height: 740px;
+  background: radial-gradient(
+    closest-side,
+    color-mix(in srgb, var(--purple-brand) 70%, transparent),
+    color-mix(in srgb, var(--purple-brand) 32%, transparent) 45%,
+    transparent
+  );
   opacity: var(--panel-glow-opacity);
-  filter: blur(100px);
   pointer-events: none;
 }
 

@@ -12,7 +12,7 @@ export default function LiaLogo({ className = '' }: { className?: string }) {
       className={`${styles.logo} ${className}`}
       role="img"
       aria-label="LIA, Liga Acadêmica de Inteligência Artificial"
-      style={{ '--lia-logo': `url(${asset('/logos/lia-logo.png')})` } as CSSProperties}
+      style={{ '--lia-logo': `url(${asset('/logos/lia-logo.webp')})` } as CSSProperties}
     />
   );
 }

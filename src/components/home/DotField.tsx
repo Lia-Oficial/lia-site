@@ -31,6 +31,11 @@ const idleFocus = (time: number, width: number, height: number) =>
 
 // Substitui o antigo efeito 3D: uma malha discreta de pontos que acende perto do cursor.
 // Sem cursor, um foco de luz percorre a malha devagar. Só anima enquanto está visível.
+//
+// Desempenho: a malha apagada é desenhada uma vez numa camada à parte e, a cada quadro, só os
+// pontos ao alcance do foco são redesenhados. Elementos do painel marcados com
+// data-dots-hidden (o cartão de perguntas) ficam sem pontos atrás, o que dispensa o
+// backdrop-filter neles: o desfoque teria de ser refeito a cada quadro do canvas.
 export default function DotField() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
@@ -45,6 +50,9 @@ export default function DotField() {
     let width = 0;
     let height = 0;
     let frame = 0;
+    let holes: DOMRect[] = [];
+    const base = document.createElement('canvas');
+    const baseContext = base.getContext('2d')!;
     let visible = false;
     let pointer: { x: number; y: number } | null = null;
     let palette = currentPalette();
@@ -62,21 +70,63 @@ export default function DotField() {
       canvas.width = width * ratio;
       canvas.height = height * ratio;
       context.setTransform(ratio, 0, 0, ratio, 0, 0);
+      base.width = canvas.width;
+      base.height = canvas.height;
+      baseContext.setTransform(ratio, 0, 0, ratio, 0, 0);
+
+      // Posição de layout (offset*), que ignora a animação de entrada do cartão.
+      holes = [...panel.querySelectorAll<HTMLElement>('[data-dots-hidden]')].map((element) => {
+        let left = 0;
+        let top = 0;
+        for (let node: HTMLElement | null = element; node && node !== panel;) {
+          left += node.offsetLeft;
+          top += node.offsetTop;
+          node = node.offsetParent as HTMLElement | null;
+        }
+        return new DOMRect(left, top, element.offsetWidth, element.offsetHeight);
+      });
+
+      drawBase();
       if (reducedMotion) drawStill();
     };
 
-    function draw(focusX: number, focusY: number) {
-      context!.clearRect(0, 0, width, height);
+    const hidden = (x: number, y: number) =>
+      holes.some((hole) => x > hole.left && x < hole.right && y > hole.top && y < hole.bottom);
+
+    // Malha apagada, num único caminho: redesenhada só ao mudar o tamanho ou o tema.
+    function drawBase() {
+      baseContext.clearRect(0, 0, width, height);
+      baseContext.fillStyle = palette.base;
+      baseContext.beginPath();
 
       for (let x = SPACING / 2; x < width; x += SPACING) {
         for (let y = SPACING / 2; y < height; y += SPACING) {
-          const glow = Math.max(0, 1 - Math.hypot(x - focusX, y - focusY) / RADIUS);
-          const eased = glow * glow;
-          const [r, g, b] = glow > PURPLE_THRESHOLD ? palette.purple : palette.blue;
+          if (hidden(x, y)) continue;
+          baseContext.moveTo(x + 1.1, y);
+          baseContext.arc(x, y, 1.1, 0, Math.PI * 2);
+        }
+      }
 
+      baseContext.fill();
+    }
+
+    function draw(focusX: number, focusY: number) {
+      context!.clearRect(0, 0, width, height);
+      context!.drawImage(base, 0, 0, width, height);
+
+      // Só os pontos dentro do raio do foco mudam; o resto já está na malha base.
+      const first = (value: number) =>
+        SPACING / 2 + Math.max(0, Math.ceil((value - RADIUS - SPACING / 2) / SPACING)) * SPACING;
+
+      for (let x = first(focusX); x < Math.min(width, focusX + RADIUS); x += SPACING) {
+        for (let y = first(focusY); y < Math.min(height, focusY + RADIUS); y += SPACING) {
+          const glow = 1 - Math.hypot(x - focusX, y - focusY) / RADIUS;
+          const eased = glow * glow;
+          if (eased <= 0.01 || hidden(x, y)) continue;
+
+          const [r, g, b] = glow > PURPLE_THRESHOLD ? palette.purple : palette.blue;
           context!.beginPath();
-          context!.fillStyle =
-            eased > 0.01 ? `rgba(${r}, ${g}, ${b}, ${0.2 + eased * 0.8})` : palette.base;
+          context!.fillStyle = `rgba(${r}, ${g}, ${b}, ${0.2 + eased * 0.8})`;
           context!.arc(x, y, 1.1 + eased * 1.5, 0, Math.PI * 2);
           context!.fill();
         }
@@ -128,6 +178,7 @@ export default function DotField() {
     // Ao trocar o tema, a malha troca de cores na hora (e é redesenhada se estiver parada).
     const themeObserver = new MutationObserver(() => {
       palette = currentPalette();
+      drawBase();
       if (reducedMotion) drawStill();
     });
     themeObserver.observe(document.documentElement, {

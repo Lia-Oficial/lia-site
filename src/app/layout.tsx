@@ -6,6 +6,7 @@ import type { ReactNode } from 'react';
 
 import Footer from '@/components/layout/Footer';
 import Navbar from '@/components/layout/Navbar';
+import SectionLinks from '@/components/layout/SectionLinks';
 import { THEME_STORAGE_KEY } from '@/data/site';
 
 import './globals.css';
@@ -49,6 +50,7 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
         <Navbar />
         <main>{children}</main>
         <Footer />
+        <SectionLinks />
       </body>
     </html>
   );

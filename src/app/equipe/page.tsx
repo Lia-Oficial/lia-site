@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 
 import MemberCard from '@/components/team/MemberCard';
 import SectionHeader from '@/components/ui/SectionHeader';
-import { projectOnlyMembers, secretariat, supervisors } from '@/data/members';
+import { generalSupervisors, projectOnlyMembers, secretariat, supervisors } from '@/data/members';
 
 import styles from './page.module.css';
 
@@ -27,7 +27,20 @@ export default function TeamPage() {
         description="Da organização da liga ao desenvolvimento dos projetos, conheça quem transforma ideias em prática."
       />
 
-      <section aria-labelledby="supervisao-titulo">
+      <section aria-labelledby="supervisao-geral-titulo">
+        <h2 id="supervisao-geral-titulo" className={`${styles.groupTitle} reveal`}>
+          Supervisão geral das Ligas
+        </h2>
+        <ul className={`${styles.grid} ${styles.gridFeatured} reveal`}>
+          {generalSupervisors.map((member) => (
+            <li key={member.id}>
+              <MemberCard member={member} />
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section className={styles.group} aria-labelledby="supervisao-titulo">
         <h2 id="supervisao-titulo" className={`${styles.groupTitle} reveal`}>
           Supervisão
         </h2>

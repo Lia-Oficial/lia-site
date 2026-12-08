@@ -27,8 +27,8 @@ const member = (input: MemberInput): Member => ({
 
 export const members: Member[] = [
   // Equipe de secretaria
-  member({ id: 'samyr', name: 'Társio Samyr', role: 'Líder', secretariat: true }),
-  member({ id: 'rafael', name: 'Rafael Tajira', role: 'Vice-líder', secretariat: true }),
+  member({ id: 'samyr', name: 'Társio Samyr', role: 'Presidente', secretariat: true }),
+  member({ id: 'rafael', name: 'Rafael Tajira', role: 'Vice-presidente', secretariat: true }),
   member({ id: 'icaro', name: 'Ícaro Lucas', role: 'Secretário', secretariat: true }),
   member({ id: 'anderson', name: 'Anderson Matos', role: 'Vice-secretário', secretariat: true }),
   member({ id: 'isaque', name: 'Isaque Silva', role: 'Diretor científico', secretariat: true }),
@@ -56,6 +56,12 @@ export const members: Member[] = [
   member({ id: 'rudson', name: 'Rudson Santos' }),
   member({ id: 'vinicius', name: 'Vinícius Sousa' }),
   member({ id: 'paulo-roberto', name: 'Paulo Roberto' }),
+];
+
+// Supervisão geral das ligas acadêmicas, acima da supervisão da LIA. Também fica fora de `members`.
+export const generalSupervisors: Member[] = [
+  member({ id: 'juan', name: 'Juan Ibanez', role: 'Supervisor geral das ligas' }),
+  member({ id: 'marcos', name: 'Marcos Barros', role: 'Coordenador geral dos cursos de TI' }),
 ];
 
 // Professor que supervisiona a liga. Fica fora de `members`: não entra na contagem de
