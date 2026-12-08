@@ -355,30 +355,100 @@ button {
   box-shadow: 0 10px 30px -8px rgba(123, 44, 255, 0.85);
 }
 
-/* Botões de "ver mais" com seta: brilho moderado e a seta sai pela direita e volta pela esquerda. */
-.btn-arrow:hover {
-  box-shadow: 0 8px 22px -8px rgba(123, 44, 255, 0.75);
+/* Botões de "ver mais" com seta ("Ver projetos" no hero e "Ver projeto" nos cards). No hover:
+   o brilho floresce suavemente por trás (camada própria, só opacidade e escala), um reflexo de luz
+   atravessa o botão uma vez e a seta é revelada. Na saída, tudo volta mais rápido, sem o reflexo. */
+.btn-arrow {
+  position: relative;
+  isolation: isolate;
 }
 
-.btn-arrow:hover svg {
+.btn-arrow:hover {
+  /* O brilho maior vem do ::before; a sombra do próprio botão fica como em repouso. */
+  box-shadow: 0 6px 20px -8px rgba(123, 44, 255, 0.6);
+}
+
+.btn-arrow::before,
+.btn-arrow::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+/* Brilho: só a sombra da camada aparece, fora do botão. */
+.btn-arrow::before {
+  box-shadow: 0 10px 28px -8px rgba(123, 44, 255, 0.7);
+  opacity: 0;
+  transform: scale(0.9);
+  transition:
+    opacity 0.25s ease,
+    transform 0.25s ease;
+}
+
+.btn-arrow:hover::before {
+  opacity: 1;
   transform: none;
+  transition:
+    opacity 0.4s ease,
+    transform 0.5s var(--ease);
+}
+
+/* Reflexo: uma faixa clara que cruza o botão da esquerda para a direita. */
+.btn-arrow::after {
+  background: linear-gradient(
+      105deg,
+      transparent 38%,
+      rgba(255, 255, 255, 0.22) 50%,
+      transparent 62%
+    )
+    no-repeat;
+  background-position: 103% 0;
+  background-size: 250% 100%;
+}
+
+.btn-arrow > span,
+.btn-arrow svg {
+  transition:
+    transform 0.3s ease,
+    opacity 0.2s ease;
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .btn-arrow:hover svg {
-    animation: arrow-loop 0.55s var(--ease);
+  .btn-arrow:hover::after {
+    background-position: -3% 0;
+    transition: background-position 0.8s var(--ease);
   }
 }
 
-@keyframes arrow-loop {
-  45% {
-    opacity: 0;
-    translate: 10px 0;
+/* Seta revelada: parado, o botão mostra só o texto, centralizado (deslocado meia seta + gap).
+   No hover ou no foco, o texto abre espaço e a seta surge nele. Sem cursor (toque) ou com
+   movimento reduzido, a seta fica sempre visível. */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .btn-arrow > span {
+    transform: translateX(13px);
   }
 
-  55% {
+  .btn-arrow svg {
     opacity: 0;
-    translate: -10px 0;
+    transform: translateX(-10px);
+  }
+
+  .btn-arrow:hover > span,
+  .btn-arrow:focus-visible > span {
+    transform: none;
+    transition: transform 0.5s var(--ease);
+  }
+
+  .btn-arrow:hover svg,
+  .btn-arrow:focus-visible svg {
+    opacity: 1;
+    transform: none;
+    transition:
+      transform 0.5s var(--ease) 0.08s,
+      opacity 0.35s ease 0.08s;
   }
 }
 

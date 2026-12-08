@@ -27,7 +27,7 @@ export default function Hero() {
 
           <div className={styles.actions}>
             <Link href="/projetos" className="btn btn-primary btn-arrow">
-              Ver projetos
+              <span>Ver projetos</span>
               <ArrowIcon />
             </Link>
             <Link href="/equipe" className="btn btn-panel">

@@ -60,7 +60,7 @@ export default function ProjectCard({ project, eagerImage = false }: ProjectCard
             tabIndex={-1}
             aria-hidden="true"
           >
-            Ver projeto
+            <span>Ver projeto</span>
             <ArrowIcon />
           </Link>
         </div>
